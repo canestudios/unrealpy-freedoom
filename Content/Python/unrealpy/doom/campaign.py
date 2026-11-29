@@ -765,7 +765,7 @@ def draw_menu(hud: Any, mode: Any, width: int, height: int) -> None:
         scale=scale,
     )
     hud.draw_text(
-        "IN GAME: ESC MENU   F5 QUICKSAVE   F9 QUICKLOAD   1-7 WEAPONS",
+        "IN GAME: ESC MENU   F5 QUICKSAVE   F9 QUICKLOAD   1-8 WEAPONS",
         white,
         x,
         height - 65 * scale,
