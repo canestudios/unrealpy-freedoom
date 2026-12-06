@@ -55,6 +55,16 @@
       ]
     },
     {
+      "Name": "AndroidDeviceProfileSelector",
+      "Enabled": true,
+      "PlatformAllowList": ["Android"]
+    },
+    {
+      "Name": "AndroidPermission",
+      "Enabled": true,
+      "PlatformAllowList": ["Android"]
+    },
+    {
       "Name": "EditorScriptingUtilities",
       "Enabled": true,
       "TargetAllowList": [
