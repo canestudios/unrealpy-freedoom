@@ -16,6 +16,12 @@ dev = ["pytest", "ruff", "ty"]
 # The game lives under Content/Python/unrealpy and is put on sys.path by UnrealPy; nothing to build.
 package = false
 
+[tool.uv.sources]
+numpy = [
+    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_arm64_v8a.whl", marker = "sys_platform == 'android' and python_version == '3.14' and platform_machine == 'aarch64'" },
+    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_x86_64.whl", marker = "sys_platform == 'android' and python_version == '3.14' and platform_machine == 'x86_64'" },
+]
+
 [tool.pytest.ini_options]
 # Outside the engine only the unit tests run; the scenarios run in the engine (see README.md, Test).
 testpaths = ["Tests/unit"]
