@@ -16,7 +16,8 @@ function Start-Game([string] $CommandLine) {
 }
 
 function Read-Result([string] $Name) {
-    $result = & $Adb -s $Device shell "run-as $package cat files/$Name.json" 2>$null
+    # Discard the missing-file message on the device: Windows PowerShell 5.1 turns native stderr into a terminating error under Stop.
+    $result = & $Adb -s $Device shell "run-as $package cat files/$Name.json 2>/dev/null"
     if ($LASTEXITCODE -eq 0) { $result -join "`n" }
 }
 
@@ -49,12 +50,15 @@ $negativeName = "unrealpy-android-negative-$nonce"
 Start-Game "-detectvulkan -nosound -UnrealPyResult=$directory/files/$negativeName.json"
 $started = $false
 for ($attempt = 0; $attempt -lt 30; $attempt++) {
-    $gamePid = & $Adb -s $Device shell pidof $package
-    if (!$gamePid) { break }
-    if (& $Adb -s $Device logcat -d "--pid=$gamePid" 'UE:V' '*:S' | Select-String "Game class is 'DoomHangarMode'" -Quiet) {
-        $started = $true
-        break
+    # Phones can report several processes for the package; logcat --pid takes one.
+    $gamePids = "$(& $Adb -s $Device shell pidof $package)".Trim() -split '\s+' | Where-Object { $_ }
+    if (!$gamePids) { break }
+    foreach ($gamePid in $gamePids) {
+        if (& $Adb -s $Device logcat -d "--pid=$gamePid" 'UE:V' '*:S' | Select-String "Game class is 'DoomHangarMode'" -Quiet) {
+            $started = $true
+        }
     }
+    if ($started) { break }
     Start-Sleep -Seconds 1
 }
 if (Read-Result $negativeName) { throw 'Freedoom wrote a probe result without receiving a run request' }
