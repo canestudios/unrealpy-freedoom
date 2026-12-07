@@ -6,7 +6,7 @@ import random
 from typing import Any
 
 import ue
-from doom import lighting, net, savegame
+from doom import lighting, net, savegame, touch
 from doom.common import MODE
 from doom.rules import (
     AMMO_MAX,
@@ -632,11 +632,20 @@ def menu_rows(mode: Any) -> list[str]:
     return [*rows, "LEAVE GAME", "QUIT"] if mode.networked else [*rows, "QUIT"]
 
 
+def tap_cycles(mode: Any, row: str) -> bool:
+    """A tap on a value row steps it instead of confirming, as the Right arrow would."""
+    if mode.menu == "setup":
+        return mode.menu_row < 3
+    if mode.menu == "multiplayer":
+        return mode.menu_row < HOST_ROW
+    return mode.menu == "main" and (row.startswith("LIGHTING") or bool(lighting.slider_key(row)))
+
+
 def menu_input(mode: Any, controller: Any) -> None:
     keys = game().KEYS
 
     def pressed(key: str) -> bool:
-        return bool(controller.was_input_key_just_pressed(keys[key]))
+        return bool(controller.key_pressed(keys[key]))
 
     if mode.menu == "ending":
         if pressed("Enter") or pressed("Escape"):
@@ -646,11 +655,17 @@ def menu_input(mode: Any, controller: Any) -> None:
         address_input(mode, controller)
         return
     rows = menu_rows(mode)
+    tapped = touch.take_row()
+    if tapped is not None and tapped < len(rows):
+        mode.menu_row = tapped
+    else:
+        tapped = None
     if pressed("Up") or pressed("W"):
         mode.menu_row = (mode.menu_row - 1) % len(rows)
     if pressed("Down") or pressed("S"):
         mode.menu_row = (mode.menu_row + 1) % len(rows)
-    delta = int(pressed("Right") or pressed("D")) - int(pressed("Left") or pressed("A"))
+    cycle = tapped is not None and tap_cycles(mode, rows[mode.menu_row])
+    delta = int(pressed("Right") or pressed("D") or cycle) - int(pressed("Left") or pressed("A"))
     if mode.menu == "setup" and delta and mode.menu_row < 3:
         field, limit = (("selected_episode", 4), ("selected_map", 9), ("selected_skill", 5))[mode.menu_row]
         setattr(mode, field, (getattr(mode, field) - 1 + delta) % limit + 1)
@@ -670,7 +685,7 @@ def menu_input(mode: Any, controller: Any) -> None:
         elif mode.started:
             leave_menu(mode)
         return
-    if not pressed("Enter"):
+    if not (pressed("Enter") or tapped is not None):
         return
     if mode.networked and mode.menu == "main":
         if row == "RESUME":
@@ -731,6 +746,7 @@ def draw_menu(hud: Any, mode: Any, width: int, height: int) -> None:
     else:
         hud.draw_text("ULTIMATE DOOM", red, x, 40 * scale, scale=3 * scale)
     if mode.menu == "ending":
+        touch.set_menu_rects([])
         hud.draw_text(f"EPISODE {mode.marker[1]} COMPLETE", red, x, y, scale=2 * scale)
         lump = EPISODE_GRAPHICS[int(mode.marker[1]) - 1]
         if lump in mode.data["sprites"]:
@@ -740,6 +756,9 @@ def draw_menu(hud: Any, mode: Any, width: int, height: int) -> None:
     rows = menu_rows(mode)
     step, text = (48, 1.5) if len(rows) <= 6 else (34, 1.15)  # the lighting sliders add rows
     graphics = setup_graphics(mode) if mode.menu == "setup" else {}
+    touch.set_menu_rects(
+        [(0.0, y + (i * step - 8) * scale, width * 0.8, step * scale) for i in range(len(rows))]
+    )
     for i, row in enumerate(rows):
         colour = red if i == mode.menu_row else white
         if i in graphics:

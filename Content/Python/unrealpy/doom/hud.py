@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import override
 
 import ue
-from doom import campaign, console, net
+from doom import campaign, console, net, touch
 from doom.animation import WEAPON_FLASH
 from doom.common import TIC, WHITE, mode_now, player_now, weapon_frame, xy
 from doom.rules import EPISODE_GRAPHICS, map_title
@@ -81,6 +81,7 @@ class DoomHUD(ue.HUD):
             return
         if mode.menu:
             campaign.draw_menu(self, mode, size_x, size_y)
+            touch.draw(self, size_x, size_y)
             return
         if mode.networked and mode.finished_episode:
             self.draw_ending(mode, size_x, size_y)
@@ -242,6 +243,7 @@ class DoomHUD(ue.HUD):
                     15 + 20 * i,
                     scale=1.0,
                 )
+        touch.draw(self, size_x, size_y)
         if mode.dead:
             self.draw_text(
                 "YOU DIED - YOU WILL BE BACK" if mode.networked else "YOU DIED - R TO RESTART",

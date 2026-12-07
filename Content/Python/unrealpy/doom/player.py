@@ -4,7 +4,7 @@ import math
 from typing import TYPE_CHECKING, Any
 
 import ue
-from doom import campaign, console
+from doom import campaign, console, touch
 from doom.common import KEYS, SCALE, TIC, mode_now, show_sprite, xy
 from doom.visual import sprite_view, view_rotation
 
@@ -168,6 +168,19 @@ class DoomController(ue.PlayerController):
     def begin_play(self) -> None:
         self.show_mouse_cursor = False
 
+    def key_pressed(self, key: Any) -> bool:
+        """Keyboard or touch: was this key (or its virtual touch twin) pressed this tick."""
+        if self.was_input_key_just_pressed(key) or touch.pressed(touch.key_name(key)):
+            return True
+        return touch.key_name(key) == "Escape" and bool(self.was_input_key_just_pressed(touch.BACK_KEY))
+
+    def key_down(self, key: Any) -> bool:
+        return bool(self.is_input_key_down(key)) or touch.is_down(touch.key_name(key))
+
+    def look_x(self) -> float:
+        mouse_x, _ = self.get_input_mouse_delta()
+        return float(mouse_x) + touch.look_delta()
+
     @property
     def doom_state(self) -> DoomPlayerState | None:
         from doom import state
@@ -269,6 +282,7 @@ class DoomController(ue.PlayerController):
 
     def tick(self, delta_seconds: float) -> None:
         mode = mode_now()
+        touch.update(self, bool(mode and mode.menu), bool(mode and mode.dead))
         player = self.get_controlled_pawn()
         if (
             mode is None
@@ -284,7 +298,7 @@ class DoomController(ue.PlayerController):
         if mode.menu == "console":
             console.input_tick(mode, self)
             return
-        if not mode.menu and self.was_input_key_just_pressed(console.CONTROL_KEYS["F1"]):
+        if not mode.menu and self.key_pressed(console.CONTROL_KEYS["F1"]):
             mode.menu = "console"
             if not mode.networked:
                 player.character_movement.stop_movement_immediately()
@@ -292,34 +306,33 @@ class DoomController(ue.PlayerController):
         if mode.menu:
             campaign.menu_input(mode, self)
             return
-        if self.was_input_key_just_pressed(KEYS["Escape"]):
+        if self.key_pressed(KEYS["Escape"]):
             campaign.enter_menu(mode)
             return
         if not mode.networked:
-            if self.was_input_key_just_pressed(KEYS["F5"]):
+            if self.key_pressed(KEYS["F5"]):
                 campaign.save_game(mode, 5)
-            if self.was_input_key_just_pressed(KEYS["F9"]):
+            if self.key_pressed(KEYS["F9"]):
                 campaign.load_game(mode, 5)
                 return
-        if mode.won and self.was_input_key_just_pressed(KEYS["Enter"]):
+        if mode.won and self.key_pressed(KEYS["Enter"]):
             if self.has_authority():
                 campaign.advance(mode)
             else:
                 self.to_server_advance()
             return
-        if not mode.networked and self.was_input_key_just_pressed(KEYS["R"]):
+        if not mode.networked and self.key_pressed(KEYS["R"]):
             mode.restart()
-        if self.was_input_key_just_pressed(KEYS["Tab"]):
+        if self.key_pressed(KEYS["Tab"]):
             mode.show_map = not mode.show_map
         if ps.dead or mode.won:
             return
-        mx, _ = self.get_input_mouse_delta()
-        self.yaw += mx * 1.2
+        self.yaw += self.look_x() * touch.MOUSE_TO_YAW
         self.set_control_rotation(ue.Rotator(0, self.yaw, 0))
-        forward = float(self.is_input_key_down(KEYS["W"])) - float(self.is_input_key_down(KEYS["S"]))
-        right = float(self.is_input_key_down(KEYS["D"])) - float(self.is_input_key_down(KEYS["A"]))
+        forward = float(self.key_down(KEYS["W"])) - float(self.key_down(KEYS["S"]))
+        right = float(self.key_down(KEYS["D"])) - float(self.key_down(KEYS["A"]))
         yaw = math.radians(self.yaw)
-        run = bool(self.is_input_key_down(KEYS["LeftShift"]))
+        run = bool(self.key_down(KEYS["LeftShift"]))
         player.character_movement.max_walk_speed = RUN_SPEED if run else WALK_SPEED
         player.character_movement.max_fly_speed = RUN_SPEED if run else WALK_SPEED
         if run != self.sent_run and not self.has_authority():
@@ -329,13 +342,13 @@ class DoomController(ue.PlayerController):
         player.add_movement_input(ue.Vector(-math.sin(yaw), math.cos(yaw), 0), right)
         current = ps.weapon
         for key, weapon in WEAPON_KEYS:
-            if self.was_input_key_just_pressed(KEYS[key]):
+            if self.key_pressed(KEYS[key]):
                 if key == "One" and "chainsaw" in ps.weapons:
                     weapon = "fist" if current == "chainsaw" else "chainsaw"
                 if weapon in ps.weapons:
                     current = weapon
         for key, direction in (("MouseScrollUp", 1), ("MouseScrollDown", -1)):
-            if self.was_input_key_just_pressed(KEYS[key]):
+            if self.key_pressed(KEYS[key]):
                 owned = [weapon for weapon in WEAPON_CYCLE if weapon in ps.weapons]
                 if owned:
                     index = owned.index(current) if current in owned else 0
@@ -345,7 +358,7 @@ class DoomController(ue.PlayerController):
                 ps.weapon = current
             else:
                 self.to_server_weapon(current)
-        held = bool(self.is_input_key_down(KEYS["LeftMouseButton"]))
+        held = bool(self.key_down(KEYS["LeftMouseButton"]))
         if self.has_authority():
             ps.fire_held = held
             if held:
@@ -357,7 +370,7 @@ class DoomController(ue.PlayerController):
             if held:
                 aim = mode.aim_direction(player, current)
                 self.to_server_aim(float(aim[0]), float(aim[1]), float(aim[2]))
-        if self.was_input_key_just_pressed(KEYS["E"]):
+        if self.key_pressed(KEYS["E"]):
             if self.has_authority():
                 mode.use(ps)
             else:

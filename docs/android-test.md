@@ -27,6 +27,8 @@ Use a Vulkan-capable emulator with a booted x86_64 Google APIs image. List its a
 
 The probe checks Android CPython 3.14, the reflected `DoomHangarMode` class, and a NumPy-backed Unreal vector. The test compares a new launch nonce with the result returned by the game and confirms a normal launch does not produce a probe result.
 
-To build the ARM64 variant, enable `bBuildForArm64` and disable `bBuildForX8664`. UnrealPy selects the ARM64 wheel from the same lock. The build accepts one ABI at a time.
+To build the ARM64 variant, enable `bBuildForArm64` and disable `bBuildForX8664`. UnrealPy selects the ARM64 wheel from the same lock. The build accepts one ABI at a time. An ARM64 Development APK packaged with `unrealpy package --platform Android` passed the probe on a Pixel 8a running Android 16.
+
+On a phone the game runs in landscape with touch controls from [`touch.py`](../Content/Python/unrealpy/doom/touch.py). Drag on the left half to move and on the right half to turn. On-screen buttons fire, use, switch weapon, open the menu and show the map. In menus, tap a row or swipe for the arrow keys, and Android's back button acts as Escape. Desktop input is unchanged.
 
 For a non-debuggable Shipping APK, use `-clientconfig=Shipping -distribution` and configure a local Android signing keystore. Install the APK, launch Freedoom normally, and check that the title menu loads. `adb shell run-as com.canestudios.unrealpyfreedoom pwd` should fail because the app is non-debuggable. The Development script requires a debuggable APK.
