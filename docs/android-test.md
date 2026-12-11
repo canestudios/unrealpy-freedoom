@@ -1,16 +1,16 @@
 # Freedoom on Android
 
-This branch exercises CPython 3.14 on Android with UE 5.8.4. Install an Android-capable UnrealPy 1.1 development build in `Plugins/UnrealPy` and provision the desktop CPython 3.14 profile on the packaging host. Follow the [plugin installation notes](../Plugins/README.md) if your build ships ScriptCore separately. The project starts with the x86_64 Vulkan configuration in `Config/Android/AndroidEngine.ini`. UnrealPy prepares the Android SDK automatically from the committed `uv.lock`, which includes NumPy 2.4.6 for both Android ABIs.
+This branch exercises CPython 3.14 on Android with UE 5.9. Install an Android-capable UnrealPy 1.1 development build in `Plugins/UnrealPy` and provision the desktop CPython 3.14 profile on the packaging host. Follow the [plugin installation notes](../Plugins/README.md) if your build ships ScriptCore separately. The project starts with the x86_64 Vulkan configuration in `Config/Android/AndroidEngine.ini`. UnrealPy prepares the Android SDK automatically from the committed `uv.lock`, which includes NumPy 2.4.6 for both Android ABIs.
 
 Import the official Freedoom Phase 1 WAD from the desktop editor before cooking. Set `DOOM_IWAD=freedoom1` for the importer. The resulting assets and WAD stay in their git-ignored directories. See [the import instructions](../README.md#import-once-per-data-set).
 
 From a PowerShell environment with UE's Android SDK, NDK, JDK, and `uv` available, package with Unreal AutomationTool.
 
 ```powershell
-$ue = 'C:\Path\To\UE_5.8'
+$ue = 'C:\Path\To\UE_5.9'
 $project = (Resolve-Path .\UnrealPyDoom.uproject).Path
 $archive = Join-Path (Split-Path $project) 'Saved/Packaged/Android-Development'
-& "$ue/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" `
+& "$ue/Engine/Binaries/ThirdParty/Python3/3.13/Win64/python.exe" `
   .\Plugins\UnrealPy\Content\Python\Tools\NativePython\unrealpy_install_automation.py `
   --project-dir (Split-Path $project) --engine-dir $ue
 & "$ue/Engine/Build/BatchFiles/RunUAT.bat" "-ScriptsForProject=$project" BuildCookRun `
@@ -24,6 +24,8 @@ Use a Vulkan-capable emulator with a booted x86_64 Google APIs image. List its a
 ```powershell
 .\Tests\android_smoke.ps1 -Apk "$archive/Android_ASTC/UnrealPyDoom-x64.apk" -Device emulator-5566
 ```
+
+The engine's own Python on UE 5.9 is CPython 3.13, which has no Android runtime, so the project keeps `PythonVersion=Python314` in `Config/DefaultUnrealPy.ini`. The ARM64 Development APK packaged on UE 5.9.0 with `unrealpy package --platform Android` passed the probe on a Pixel 8a running Android 16 (Python 3.14.10, NumPy 2.4.6).
 
 The probe checks Android CPython 3.14, the reflected `DoomHangarMode` class, and a NumPy-backed Unreal vector. The test compares a new launch nonce with the result returned by the game and confirms a normal launch does not produce a probe result.
 
