@@ -2,7 +2,7 @@
 
 ![The desktop game on Freedoom's first map: the marine runs through the start rooms, shoots two zombiemen, opens a door and fights the imps behind it](docs/images/gameplay.gif)
 
-Doom, rebuilt in Unreal Engine 5.8 and written in Python on [UnrealPy](https://unrealpy.canestudios.xyz/). It is
+Doom, rebuilt in Unreal Engine 5.9 and written in Python on [UnrealPy](https://unrealpy.canestudios.xyz/). It is
 the end-to-end example for the plugin: one whole game, from the importer that builds its assets to single player,
 saves, co-op and deathmatch, on Windows and Linux, in the editor and packaged. Unreal renders the levels; a small
 C++ module supplies the project target and the rest is [Python](Content/Python/unrealpy/doom).
@@ -26,8 +26,8 @@ extracted from the free Freedoom, or from a Doom WAD you own, at import time int
 
 ## Requirements
 
-- Unreal Engine 5.8 on Windows or Linux.
-- UnrealPy for UE 5.8: [install it](https://unrealpy.canestudios.xyz/docs/getting-started/installation/) into the
+- Unreal Engine 5.9 on Windows or Linux.
+- UnrealPy for UE 5.9: [install it](https://unrealpy.canestudios.xyz/docs/getting-started/installation/) into the
   engine or into this project's [`Plugins/`](Plugins/README.md) folder. It is distributed separately and is not
   part of this repository. [Supported engines and platforms](https://unrealpy.canestudios.xyz/docs/getting-started/compatibility/).
 - A WAD ([below](#get-a-wad)).
@@ -302,13 +302,47 @@ remove a dropped item.
 
 The classes are found through the `doom` class package (`Config/DefaultUnrealPy.ini`, `+ClassPackages=doom`).
 
-## Experiments
+## Web build (Unreal Engine 5.9, Wasm)
 
-**WebAssembly.** The [`experiment/wasm`](https://github.com/canestudios/unrealpy-freedoom/tree/experiment/wasm)
-branch packages the game for the browser with Unreal Engine 5.9 Preview. Unreal's Wasm platform is experimental
-in 5.9 and the game runs slowly there, so it shows that the same Python runs in a browser, not how the game
-plays: [browser build](https://canestudios.github.io/unrealpy-freedoom/). The game is made for the desktop, and
-`main` is the branch to read and run.
+The game also runs in a browser: Unreal Engine 5.9's WebAssembly target, with UnrealPy's web Python (CPython 3.13
+and NumPy compiled to WebAssembly and linked into the game). Only the Freedoom data set is packaged. The web Python
+is prebuilt: the packaging command downloads the release UnrealPy pins, from
+[canestudios/cpython-emscripten-static](https://github.com/canestudios/cpython-emscripten-static), the first time it
+runs, so neither WSL nor a Linux machine is needed.
+
+Once per machine: Unreal Engine 5.9 with the Wasm platform, Visual Studio with the C++ workload (on Windows, MSVC
+14.44 or newer; pass `-Compiler 14.44.35207` or set `UNREALPY_COMPILER`), and the Emscripten SDK version the engine
+requires (6.0.10, in `Engine/Platforms/Wasm/Config/Wasm_SDK.json`), with `WASM_EMSDK_ROOT` pointing at it:
+
+```powershell
+git clone https://github.com/emscripten-core/emsdk C:\emsdk
+C:\emsdk\emsdk.bat install 6.0.10; C:\emsdk\emsdk.bat activate 6.0.10
+[Environment]::SetEnvironmentVariable('WASM_EMSDK_ROOT', 'C:\emsdk', 'User')   # then restart the shell
+```
+
+Import the Freedoom data set (above, `DOOM_IWAD=freedoom1`), then package:
+
+```powershell
+.\tools\package-web.ps1 -Engine 'C:\Program Files\Epic Games\UE_5.9'
+# Saved\Web\Wasm is the site; Saved\Web\Play_UnrealPyDoom.bat serves it locally
+```
+
+The script stages the game's Python but not the retail data set, nor what only the import reads (sounds, sprites),
+and fails if retail data reaches the output. Without `DOOM_IWAD`, the game picks the retail data set when it is
+extracted and Freedoom otherwise, so the web build needs no setting. Saves go where the engine keeps save games,
+which on the web is the browser's persistent storage.
+
+The page settings are in `Config/DefaultEngine.ini` (`[/Script/WasmTargetPlatform.WasmTargetSettings]`): the game
+starts on a click (browsers allow sound only after one), phones are refused (keyboard and mouse), only the forward
+renderer is cooked, and the service worker adds the cross-origin isolation headers, so a static host can serve the
+`Wasm` folder as it is (never upload `Wasm-Debug`). Multiplayer is not available in the browser: a page cannot host a
+game or open UDP sockets.
+
+To check a build without a window, run the engine's web harness in headless Chrome (needs Playwright 1.64):
+
+```powershell
+python <UE>\Engine\Platforms\Wasm\Build\Tools\web\webrun.py run --stage Saved\Web\Wasm --fixture boot --headless --out Saved\WebRun
+```
 
 ## Licences and contact
 
