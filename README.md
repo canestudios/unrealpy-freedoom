@@ -1,6 +1,6 @@
 # Freedoom on UnrealPy
 
-This is the **Android branch** for UnrealPy 1.1. For Windows, Linux and browser builds using Unreal Engine 5.9’s bundled Python 3.13, use [release/1.1](https://github.com/canestudios/unrealpy-freedoom/tree/release/1.1).
+This is the **Android branch** for UnrealPy 1.1. For Windows, Linux and browser builds using Unreal Engine 5.9's bundled Python 3.13, use [release/1.1](https://github.com/canestudios/unrealpy-freedoom/tree/release/1.1).
 
 ![The desktop game on Freedoom's first map: the marine runs through the start rooms, shoots two zombiemen, opens a door and fights the imps behind it](docs/images/gameplay.gif)
 
