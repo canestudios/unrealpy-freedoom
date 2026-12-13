@@ -26,7 +26,7 @@ extracted from the free Freedoom, or from a Doom WAD you own, at import time int
 
 ## Requirements
 
-This branch uses **UE 5.9’s bundled Python 3.13** for Windows, Linux and Wasm.
+This branch uses **UE 5.9's bundled Python 3.13** for Windows, Linux and Wasm.
 For Android, use [release/1.1-android](https://github.com/canestudios/unrealpy-freedoom/tree/release/1.1-android)
 and follow its [setup and launch checks](https://github.com/canestudios/unrealpy-freedoom/blob/release/1.1-android/docs/android-test.md).
 That branch selects Python 3.14 and locks the Android NumPy wheels for ARM64 devices and x86_64 emulators.
