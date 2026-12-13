@@ -16,10 +16,6 @@
       "Enabled": true
     },
     {
-      "Name": "ScriptCore",
-      "Enabled": true
-    },
-    {
       "Name": "UnrealPy",
       "Enabled": true
     },
@@ -84,7 +80,27 @@
       "TargetAllowList": [
         "Editor"
       ]
+    },
+    {
+      "Name": "AndroidDeviceProfileSelector",
+      "Enabled": true,
+      "PlatformAllowList": [
+        "Android"
+      ]
+    },
+    {
+      "Name": "AndroidPermission",
+      "Enabled": true,
+      "PlatformAllowList": [
+        "Android"
+      ]
     }
   ],
-  "DisableEnginePluginsByDefault": true
+  "DisableEnginePluginsByDefault": true,
+  "TargetPlatforms": [
+    "Windows",
+    "Linux",
+    "Android",
+    "Wasm"
+  ]
 }
