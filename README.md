@@ -26,12 +26,15 @@ extracted from the free Freedoom, or from a Doom WAD you own, at import time int
 
 ## Requirements
 
+This branch uses **UE 5.9’s bundled Python 3.13** for Windows, Linux and Wasm.
+For Android, use [release/1.1-android](https://github.com/canestudios/unrealpy-freedoom/tree/release/1.1-android)
+and follow its [setup and launch checks](https://github.com/canestudios/unrealpy-freedoom/blob/release/1.1-android/docs/android-test.md).
+That branch selects Python 3.14 and locks the Android NumPy wheels for ARM64 devices and x86_64 emulators.
+
 - Unreal Engine 5.9 on Windows or Linux.
 - UnrealPy 1.1 for UE 5.9: [install it](https://unrealpy.canestudios.xyz/docs/getting-started/installation/) into the
   engine or into this project's [`Plugins/`](Plugins/README.md) folder. It is distributed separately and is not
   part of this repository. [Supported engines and platforms](https://unrealpy.canestudios.xyz/docs/getting-started/compatibility/).
-- CPython 3.14 selected in `Config/DefaultUnrealPy.ini`. This profile works on Windows, Linux, Android and Wasm.
-  Install the UnrealPy 3.14 desktop runtime on the packaging host before building the editor.
 - A WAD ([below](#get-a-wad)).
 
 The project turns Unreal's engine plugins off by default (`DisableEnginePluginsByDefault` in `UnrealPyDoom.uproject`)
@@ -42,7 +45,7 @@ settings expect its console variables, and cooking fails without them). The othe
 size and are never touched, so the editor opens without most of the tools a new project shows.
 
 Open `UnrealPyDoom.uproject` in the editor once. On that first start UnrealPy creates the Python environment
-(`.venv-3.14`, from `pyproject.toml` and `uv.lock`; it needs internet once) and the `ue` type stubs that editors and the
+(`.venv`, from `pyproject.toml` and `uv.lock`; it needs internet once) and the `ue` type stubs that editors and the
 unit tests use.
 
 The commands below use three variables, with `<UE>` the engine's install folder and `<repo>` this one. On Windows
@@ -250,13 +253,11 @@ Unit tests, lint and type checks run outside the engine, on UnrealPy's engine-le
 the first editor start). The type check matters most: the stubs list every Unreal type by its real name, so `ty`
 reports a call to one that does not exist, which would otherwise fail only when the game reaches it.
 
-Use the environment the editor prepared. Set `UV_PROJECT_ENVIRONMENT=.venv-3.14` in your shell first
-(`$env:UV_PROJECT_ENVIRONMENT = '.venv-3.14'` in PowerShell).
-
 ```sh
+uv sync --all-groups
 uv run --no-sync python -m pytest
 uv run --no-sync python -m ruff check Content/Python Tests
-uv run --no-sync python -m ty check --python .venv-3.14 Content/Python Tests
+uv run --no-sync python -m ty check Content/Python Tests
 ```
 
 The engine checks run headless in the game. `-UnrealPySelfHost` makes UnrealPy start its own interpreter, as a
@@ -306,15 +307,9 @@ remove a dropped item.
 
 The classes are found through the `doom` class package (`Config/DefaultUnrealPy.ini`, `+ClassPackages=doom`).
 
-## Android build
-
-Follow the [Android packaging and launch checks](docs/android-test.md). The default APK targets x86_64 Vulkan
-emulators. For a phone or tablet, select ARM64 alone before packaging. The lock includes NumPy for both ABIs.
-Touch controls are available on Android.
-
 ## Web build (Unreal Engine 5.9, Wasm)
 
-The game also runs in a browser: Unreal Engine 5.9's WebAssembly target, with UnrealPy's web Python (CPython 3.14
+The game also runs in a browser: Unreal Engine 5.9's WebAssembly target, with UnrealPy's web Python (CPython 3.13
 and NumPy 2.5.5 compiled to WebAssembly and linked into the game). Only the Freedoom data set is packaged. The web Python
 is prebuilt: the packaging command downloads the release UnrealPy pins, from
 [canestudios/cpython-emscripten-static](https://github.com/canestudios/cpython-emscripten-static), the first time it
