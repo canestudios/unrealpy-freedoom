@@ -4,8 +4,8 @@ name = "unrealpydoom"
 version = "0.1.0"
 requires-python = ">=3.11,<3.16"
 dependencies = [
-    "numpy>=2.0.0,<3; python_version < '3.15'",
-    "numpy>=2.5.5,<3; python_version >= '3.15'",
+    "numpy==2.4.6; python_version < '3.12'",
+    "numpy==2.5.5; python_version >= '3.12'",
     "typing-extensions>=4.12",
 ]
 
@@ -18,8 +18,8 @@ package = false
 
 [tool.uv.sources]
 numpy = [
-    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_arm64_v8a.whl", marker = "sys_platform == 'android' and python_version == '3.14' and platform_machine == 'aarch64'" },
-    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_x86_64.whl", marker = "sys_platform == 'android' and python_version == '3.14' and platform_machine == 'x86_64'" },
+    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_arm64_v8a.whl", marker = "sys_platform == 'android' and python_version == '3.14' and platform_machine == 'aarch64'" },
+    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_x86_64.whl", marker = "sys_platform == 'android' and python_version == '3.14' and platform_machine == 'x86_64'" },
 ]
 
 [tool.pytest.ini_options]

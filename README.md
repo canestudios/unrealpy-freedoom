@@ -2,7 +2,7 @@
 
 ![The desktop game on Freedoom's first map: the marine runs through the start rooms, shoots two zombiemen, opens a door and fights the imps behind it](docs/images/gameplay.gif)
 
-Doom, rebuilt in Unreal Engine 5.8 and written in Python on [UnrealPy](https://unrealpy.canestudios.xyz/). It is
+Doom, rebuilt in Unreal Engine 5.9 and written in Python on [UnrealPy](https://unrealpy.canestudios.xyz/). It is
 the end-to-end example for the plugin: one whole game, from the importer that builds its assets to single player,
 saves, co-op and deathmatch, on Windows and Linux, in the editor and packaged. Unreal renders the levels; a small
 C++ module supplies the project target and the rest is [Python](Content/Python/unrealpy/doom).
@@ -26,8 +26,8 @@ extracted from the free Freedoom, or from a Doom WAD you own, at import time int
 
 ## Requirements
 
-- Unreal Engine 5.8 on Windows or Linux.
-- UnrealPy for UE 5.8: [install it](https://unrealpy.canestudios.xyz/docs/getting-started/installation/) into the
+- Unreal Engine 5.9 on Windows or Linux.
+- UnrealPy for UE 5.9: [install it](https://unrealpy.canestudios.xyz/docs/getting-started/installation/) into the
   engine or into this project's [`Plugins/`](Plugins/README.md) folder. It is distributed separately and is not
   part of this repository. [Supported engines and platforms](https://unrealpy.canestudios.xyz/docs/getting-started/compatibility/).
 - A WAD ([below](#get-a-wad)).
