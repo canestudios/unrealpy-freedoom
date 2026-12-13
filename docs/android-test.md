@@ -1,6 +1,6 @@
 # Freedoom on Android
 
-This branch exercises CPython 3.14 on Android with UE 5.9. Install an Android-capable UnrealPy 1.1 development build in `Plugins/UnrealPy` and provision the desktop CPython 3.14 profile on the packaging host. Follow the [plugin installation notes](../Plugins/README.md) if your build ships ScriptCore separately. The project starts with the x86_64 Vulkan configuration in `Config/Android/AndroidEngine.ini`. UnrealPy prepares the Android SDK automatically from the committed `uv.lock`, which includes NumPy 2.4.6 for both Android ABIs.
+This branch exercises CPython 3.14 on Android with UE 5.9. Install an Android-capable UnrealPy 1.1 development build in `Plugins/UnrealPy` and provision the desktop CPython 3.14 profile on the packaging host. Follow the [plugin installation notes](../Plugins/README.md) if your build ships ScriptCore separately. The project starts with the x86_64 Vulkan configuration in `Config/Android/AndroidEngine.ini`. UnrealPy prepares the Android SDK automatically from the committed `uv.lock`, which includes NumPy 2.5.5 for both Android ABIs.
 
 Import the official Freedoom Phase 1 WAD from the desktop editor before cooking. Set `DOOM_IWAD=freedoom1` for the importer. The resulting assets and WAD stay in their git-ignored directories. See [the import instructions](../README.md#import-once-per-data-set).
 

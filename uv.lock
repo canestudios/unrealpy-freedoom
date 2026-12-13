@@ -5,7 +5,8 @@ resolution-markers = [
     "python_full_version >= '3.15'",
     "python_full_version == '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'android'",
     "python_full_version == '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'android'",
-    "(python_full_version < '3.15' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version < '3.14' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version < '3.15' and sys_platform != 'android')",
+    "(python_full_version >= '3.12' and python_full_version < '3.15' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version >= '3.12' and python_full_version < '3.15' and sys_platform != 'android')",
+    "python_full_version < '3.12'",
 ]
 
 [[package]]
@@ -31,7 +32,7 @@ name = "numpy"
 version = "2.4.6"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(python_full_version < '3.15' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version < '3.14' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version < '3.15' and sys_platform != 'android')",
+    "python_full_version < '3.12'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d0/ad/fed0499ce6a338d2a03ebae59cd15093910c8875328855781952abf6c2fe/numpy-2.4.6.tar.gz", hash = "sha256:f3a3570c4a2a16746ac2c31a7c7c7b0c186b95ce902e33db6f28094ed7387dda", size = 20735807, upload-time = "2026-05-18T23:37:14.07Z" }
 wheels = [
@@ -110,32 +111,11 @@ wheels = [
 
 [[package]]
 name = "numpy"
-version = "2.4.6"
-source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_arm64_v8a.whl" }
-resolution-markers = [
-    "python_full_version == '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'android'",
-]
-wheels = [
-    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_arm64_v8a.whl", hash = "sha256:535c83781b2fa1540755498ec52c77db1078972c0437449585bc3fa1418848a9" },
-]
-
-[[package]]
-name = "numpy"
-version = "2.4.6"
-source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_x86_64.whl" }
-resolution-markers = [
-    "python_full_version == '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'android'",
-]
-wheels = [
-    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_x86_64.whl", hash = "sha256:52cdd8587156f2f8bb9c1555ac4123060567611b74130d0c42f7333f405e0ee6" },
-]
-
-[[package]]
-name = "numpy"
 version = "2.5.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15'",
+    "(python_full_version >= '3.12' and python_full_version < '3.15' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version >= '3.12' and python_full_version < '3.15' and sys_platform != 'android')",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz", hash = "sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf", size = 20873892, upload-time = "2026-11-15T21:32:28.607Z" }
 wheels = [
@@ -204,6 +184,28 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/99/3a/ab02c902cb380d0b950eccda4f0b67ac4f66ba490c98756d38adc4b3ccb5/numpy-2.5.5-cp315-cp315t-win32.whl", hash = "sha256:b5d08742de581c9eb61102768ccca125a2982913de399611b56981a07278de74", size = 6344124, upload-time = "2026-11-15T21:32:22.058Z" },
     { url = "https://files.pythonhosted.org/packages/fd/49/b04b1f12231e6fbcf26fd5e7949f629530e11c46a6fcd91923f61b017243/numpy-2.5.5-cp315-cp315t-win_amd64.whl", hash = "sha256:410eab02c6718cb42d06ccbb8604659f3522d2ce06ae70cacd5042092659f5af", size = 12898288, upload-time = "2026-11-15T21:32:23.871Z" },
     { url = "https://files.pythonhosted.org/packages/36/7b/935a5896b0bd441c6dd6da81f39bc5ebf8d5da891b7dcff768e1e1c088b5/numpy-2.5.5-cp315-cp315t-win_arm64.whl", hash = "sha256:b6ecbc1ff292c6799067d8064a4dd35cd25ba9d1a24aa41dd635d701691a49b5", size = 10891314, upload-time = "2026-11-15T21:32:26.357Z" },
+]
+
+[[package]]
+name = "numpy"
+version = "2.5.5"
+source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_arm64_v8a.whl" }
+resolution-markers = [
+    "python_full_version == '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'android'",
+]
+wheels = [
+    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_arm64_v8a.whl", hash = "sha256:933dcc7bdbed7f86d45dd54ac7bcf6f1f4ee3e226c8d8dcce55cc6661ab0f99a" },
+]
+
+[[package]]
+name = "numpy"
+version = "2.5.5"
+source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_x86_64.whl" }
+resolution-markers = [
+    "python_full_version == '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'android'",
+]
+wheels = [
+    { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_x86_64.whl", hash = "sha256:4a2641f8d4c491b01666a1d76375f69c61b07618fb119d810f5c0cde665bde4b" },
 ]
 
 [[package]]
@@ -313,10 +315,10 @@ name = "unrealpydoom"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.15' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version < '3.14' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version < '3.15' and sys_platform != 'android')" },
-    { name = "numpy", version = "2.4.6", source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_arm64_v8a.whl" }, marker = "python_full_version == '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'android'" },
-    { name = "numpy", version = "2.4.6", source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_x86_64.whl" }, marker = "python_full_version == '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'android'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.15'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'aarch64') or (python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'x86_64') or (python_full_version >= '3.12' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version >= '3.15' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version >= '3.15' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version >= '3.12' and sys_platform != 'android')" },
+    { name = "numpy", version = "2.5.5", source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_arm64_v8a.whl" }, marker = "python_full_version == '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'android'" },
+    { name = "numpy", version = "2.5.5", source = { url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_x86_64.whl" }, marker = "python_full_version == '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'android'" },
     { name = "typing-extensions" },
 ]
 
@@ -329,10 +331,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "numpy", marker = "python_full_version >= '3.15'", specifier = ">=2.5.5,<3" },
-    { name = "numpy", marker = "python_full_version == '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'android'", url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_arm64_v8a.whl" },
-    { name = "numpy", marker = "python_full_version == '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'android'", url = "https://github.com/canestudios/numpy-android-wheels/releases/download/android-wheels-r1/numpy-2.4.6-cp314-cp314-android_26_x86_64.whl" },
-    { name = "numpy", marker = "(python_full_version < '3.15' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version < '3.14' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version < '3.15' and sys_platform != 'android')", specifier = ">=2.0.0,<3" },
+    { name = "numpy", marker = "python_full_version < '3.12'", specifier = "==2.4.6" },
+    { name = "numpy", marker = "python_full_version == '3.14.*' and platform_machine == 'aarch64' and sys_platform == 'android'", url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_arm64_v8a.whl" },
+    { name = "numpy", marker = "python_full_version == '3.14.*' and platform_machine == 'x86_64' and sys_platform == 'android'", url = "https://github.com/canestudios/numpy-android-wheels/releases/download/numpy-2.5.5-cp314-r1/numpy-2.5.5-cp314-cp314-android_26_x86_64.whl" },
+    { name = "numpy", marker = "(python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'aarch64') or (python_full_version >= '3.12' and python_full_version < '3.14' and platform_machine == 'x86_64') or (python_full_version >= '3.12' and platform_machine != 'aarch64' and platform_machine != 'x86_64') or (python_full_version >= '3.15' and platform_machine == 'aarch64' and sys_platform == 'android') or (python_full_version >= '3.15' and platform_machine == 'x86_64' and sys_platform == 'android') or (python_full_version >= '3.12' and sys_platform != 'android')", specifier = "==2.5.5" },
     { name = "typing-extensions", specifier = ">=4.12" },
 ]
 
