@@ -1,10 +1,16 @@
 # Freedoom on Android
 
-This branch exercises CPython 3.14 on Android with UE 5.9. Install an Android-capable UnrealPy 1.1 development build in `Plugins/UnrealPy` and provision the desktop CPython 3.14 profile on the packaging host. Follow the [plugin installation notes](../Plugins/README.md) if your build ships ScriptCore separately. The project starts with the x86_64 Vulkan configuration in `Config/Android/AndroidEngine.ini`. UnrealPy prepares the Android SDK automatically from the committed `uv.lock`, which includes NumPy 2.5.5 for both Android ABIs.
+Use the `release/1.1-android` branch with UE 5.9. Its project settings select CPython 3.14 for the editor, cooker and Android game. Install an Android-capable UnrealPy 1.1 development build in `Plugins/UnrealPy` and provision the desktop CPython 3.14 profile on the packaging host. Follow the [plugin installation notes](../Plugins/README.md) if your build ships ScriptCore separately. The project starts with the x86_64 Vulkan configuration in `Config/Android/AndroidEngine.ini`. UnrealPy prepares the Android SDK automatically from the committed `uv.lock`, which includes NumPy 2.5.5 for both Android ABIs.
 
 Import the official Freedoom Phase 1 WAD from the desktop editor before cooking. Set `DOOM_IWAD=freedoom1` for the importer. The resulting assets and WAD stay in their git-ignored directories. See [the import instructions](../README.md#import-once-per-data-set).
 
-From a PowerShell environment with UE's Android SDK, NDK, JDK, and `uv` available, package with Unreal AutomationTool.
+With UE's Android SDK, NDK, JDK and `uv` available, run this from the project root on Windows or Linux.
+
+```sh
+unrealpy package --platform Android --config Development --archive-dir Saved/Packaged/Android-Development
+```
+
+To invoke Unreal AutomationTool directly from PowerShell, use the following commands.
 
 ```powershell
 $ue = 'C:\Path\To\UE_5.9'
@@ -19,7 +25,7 @@ $archive = Join-Path (Split-Path $project) 'Saved/Packaged/Android-Development'
   -unattended -nop4 -utf8output
 ```
 
-Use a Vulkan-capable emulator with a booted x86_64 Google APIs image. List its adb serial with `adb devices` and run the smoke test against the archived APK.
+For the launch check, set `$archive` to the archive directory above. Use a Vulkan-capable emulator with a booted x86_64 Google APIs image. List its adb serial with `adb devices` and run the smoke test against the archived APK.
 
 ```powershell
 .\Tests\android_smoke.ps1 -Apk "$archive/Android_ASTC/UnrealPyDoom-x64.apk" -Device emulator-5566
