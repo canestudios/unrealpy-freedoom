@@ -4,8 +4,8 @@ name = "unrealpydoom"
 version = "0.1.0"
 requires-python = ">=3.11,<3.16"
 dependencies = [
-    "numpy>=2.0.0,<3; python_version < '3.15'",
-    "numpy>=2.5.5,<3; python_version >= '3.15'",
+    "numpy==2.4.6; python_version < '3.12'",
+    "numpy==2.5.5; python_version >= '3.12'",
     "typing-extensions>=4.12",
 ]
 

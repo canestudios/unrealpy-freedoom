@@ -1,6 +1,6 @@
 {
   "FileVersion": 3,
-  "EngineAssociation": "5.8",
+  "EngineAssociation": "5.9",
   "Category": "",
   "Description": "Doom rebuilt as Python gameplay on the UnrealPy plugin.",
   "Modules": [
@@ -37,7 +37,10 @@
     },
     {
       "Name": "OnlineSubsystemUtils",
-      "Enabled": true
+      "Enabled": true,
+      "PlatformDenyList": [
+        "Wasm"
+      ]
     },
     {
       "Name": "WindowsDeviceProfileSelector",
@@ -52,6 +55,13 @@
       "PlatformAllowList": [
         "Linux",
         "LinuxArm64"
+      ]
+    },
+    {
+      "Name": "WasmDeviceProfileSelector",
+      "Enabled": true,
+      "PlatformAllowList": [
+        "Wasm"
       ]
     },
     {
