@@ -30,25 +30,9 @@ Push-Location (Join-Path $Engine "Engine\Build\BatchFiles")
 try { & .\Build.bat UnrealPyDoomEditor Win64 Development "-Project=$project" -WaitMutex -NoHotReload @msvc; if ($LASTEXITCODE) { throw "Building the editor failed." } }
 finally { Pop-Location }
 
-# The packages the game needs at runtime, without the development tools of .venv. UnrealPy stages this
-# environment instead of .venv; on the web only its pure-Python packages are kept (NumPy is built in).
-$uv = (Get-Command uv -ErrorAction SilentlyContinue).Source
-if (-not $uv) { $uv = Join-Path $root "Intermediate\UnrealPy\uv\uv.exe" }
-$env:UV_PROJECT_ENVIRONMENT = Join-Path $root "Intermediate\UnrealPy\RuntimeVenv"
-try { & $uv sync --project $root --no-dev --frozen --quiet; if ($LASTEXITCODE) { throw "uv sync failed" } }
-finally { Remove-Item Env:UV_PROJECT_ENVIRONMENT }
-
-# Install the pinned web Python, then build the project-specific archive. UBT uses its generation pointer as a
-# makefile dependency.
-# UE 5.9 keeps each Python version in its own folder (Python3\3.13\Win64).
-$python = Join-Path $Engine "Engine\Binaries\ThirdParty\Python3\3.13\Win64\python.exe"
-if (-not (Test-Path $python)) { $python = Join-Path $Engine "Engine\Binaries\ThirdParty\Python3\Win64\python.exe" }
-$compiler = Join-Path $root "Plugins\UnrealPy\Tools\NativePython\unrealpy_wasm.py"
-$emsdk = $env:WASM_EMSDK_ROOT
-if (-not $emsdk) { $emsdk = $env:EMSDK }
-if (-not $emsdk) { throw "Set WASM_EMSDK_ROOT or EMSDK to the Unreal Wasm SDK." }
-& $python -I -B $compiler --project-dir $root --engine-dir $Engine --configuration $Config --emsdk $emsdk
-if ($LASTEXITCODE) { throw "Preparing the Wasm Python library failed ($LASTEXITCODE)." }
+# UnrealPy prepares the locked environment and links the selected web SDK during BuildCookRun.
+if (-not $env:WASM_EMSDK_ROOT) { $env:WASM_EMSDK_ROOT = $env:EMSDK }
+if (-not $env:WASM_EMSDK_ROOT) { throw "Set WASM_EMSDK_ROOT to the Unreal Wasm SDK." }
 
 # Archiving copies into the folder without emptying it, and UnrealPy prunes only its own Python trees there: any other
 # file an earlier build staged would stay on the site.

@@ -305,7 +305,7 @@ The classes are found through the `doom` class package (`Config/DefaultUnrealPy.
 ## Web build (Unreal Engine 5.9, Wasm)
 
 The game also runs in a browser: Unreal Engine 5.9's WebAssembly target, with UnrealPy's web Python (CPython 3.13
-and NumPy compiled to WebAssembly and linked into the game). Only the Freedoom data set is packaged. The web Python
+and NumPy 2.5.5 compiled to WebAssembly and linked into the game). Only the Freedoom data set is packaged. The web Python
 is prebuilt: the packaging command downloads the release UnrealPy pins, from
 [canestudios/cpython-emscripten-static](https://github.com/canestudios/cpython-emscripten-static), the first time it
 runs, so neither WSL nor a Linux machine is needed.
